@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word to PDF | UtilityHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">UtilityHub</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="converter">
+        <h1>Word to PDF Converter</h1>
+        <p>Convert your Word documents into PDF files.</p>
+
+        <form action="/convert/word-to-pdf"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="file"
+                accept=".docx"
+                required
+            >
+
+            <button type="submit">Convert to PDF</button>
+        </form>
+
+        <p class="converter-note">
+            DOCX files only. Maximum upload size: 20 MB.
+        </p>
+    </main>
+
+</body>
+</html>

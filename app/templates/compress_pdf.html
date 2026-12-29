@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress PDF | UtilityHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">UtilityHub</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="converter">
+        <h1>Compress PDF</h1>
+        <p>Reduce your PDF file size.</p>
+
+        <form action="/convert/compress-pdf"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="file"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <label for="quality">Compression quality</label>
+
+            <select name="quality" id="quality">
+                <option value="screen">High compression</option>
+                <option value="ebook" selected>Balanced</option>
+                <option value="printer">High quality</option>
+            </select>
+
+            <button type="submit">Compress PDF</button>
+        </form>
+
+        <p class="converter-note">
+            PDF files only. Maximum upload size: 20 MB.
+        </p>
+    </main>
+
+</body>
+</html>

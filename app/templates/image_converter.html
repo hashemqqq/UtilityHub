@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter | UtilityHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">UtilityHub</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="converter">
+        <h1>Image Converter</h1>
+        <p>Convert images between JPG, PNG and WEBP.</p>
+
+        <form id="image-converter-form">
+            <div id="image-dropzone" class="image-dropzone" tabindex="0" role="button">
+                <div id="upload-prompt">
+                    <div class="upload-icon">🖼️</div>
+                    <h3>Drop your image here</h3>
+                    <p>or click to browse your files</p>
+                    <span>JPG, PNG or WEBP · Maximum 20 MB</span>
+                </div>
+
+                <div id="image-preview-container" hidden>
+                    <img id="image-preview" alt="Selected image preview">
+                    <p id="image-file-name"></p>
+                    <p id="image-file-size"></p>
+                    <button type="button" id="remove-image">Remove image</button>
+                </div>
+
+                <input
+                    type="file"
+                    id="image-file"
+                    name="file"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    hidden
+                    required
+                >
+            </div>
+
+            <label for="output_format">Convert to</label>
+            <select name="output_format" id="output_format">
+                <option value="jpg">JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WEBP</option>
+            </select>
+
+            <div id="quality-container">
+                <label for="quality">Image quality</label>
+                <select name="quality" id="quality">
+                    <option value="60">60% - Smaller file</option>
+                    <option value="75">75% - Balanced</option>
+                    <option value="85" selected>85% - High quality</option>
+                    <option value="95">95% - Very high quality</option>
+                    <option value="100">100% - Maximum quality</option>
+                </select>
+            </div>
+
+            <button type="submit" id="convert-button">Convert Image</button>
+        </form>
+
+        <div id="conversion-progress" hidden>
+            <p id="progress-text">Uploading image...</p>
+            <progress id="progress-bar" value="0" max="100"></progress>
+        </div>
+
+        <div id="conversion-result" hidden>
+            <h3>Conversion complete</h3>
+            <p id="result-file-name"></p>
+            <p id="result-file-size"></p>
+            <p id="result-size-difference"></p>
+        </div>
+
+        <p id="conversion-error" role="alert" hidden></p>
+
+        <p class="converter-note">
+            JPG, PNG and WEBP supported. Quality settings apply to JPG and WEBP.
+        </p>
+    </main>
+</body>
+</html>

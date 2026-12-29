@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Video Downloader | UtilityHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/x.js" defer></script>
+    
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">UtilityHub</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="x-page">
+
+        <h1>X Video Downloader</h1>
+        <p>Download videos and GIFs from X posts.</p>
+
+        <form id="x-form" class="x-form">
+
+            <label for="x-url">X post URL</label>
+
+            <input
+                type="url"
+                id="x-url"
+                name="url"
+                placeholder="https://x.com/username/status/..."
+                required
+            >
+
+            <button type="submit" id="x-button">
+                Download
+            </button>
+
+        </form>
+
+        <p id="x-loading" class="x-message" hidden>
+            Processing your post...
+        </p>
+
+        <div id="x-error" class="x-message" hidden>
+            <p id="x-error-text"></p>
+        </div>
+
+        <div id="x-success" class="x-message" hidden>
+            <p id="x-success-text"></p>
+        </div>
+
+        <div class="x-note">
+            <p>Supports videos and GIFs from accessible X posts.</p>
+            <p>Multiple media files are packaged into a ZIP.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader | UtilityHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/youtube.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">UtilityHub</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="converter">
+
+        <h1>YouTube Downloader</h1>
+
+        <p>Download YouTube content as MP3 or MP4.</p>
+
+        <form id="youtube-form">
+
+            <label for="url">YouTube URL</label>
+
+            <input
+                type="url"
+                id="url"
+                name="url"
+                placeholder="Paste YouTube URL here..."
+                required
+                style="width: 100%; margin: 15px 0;"
+            >
+
+            <label for="output_format">Output format</label>
+
+            <select
+                id="output_format"
+                name="output_format"
+                required
+                style="display: block; width: 100%; margin: 15px 0;"
+            >
+                <option value="mp3">MP3 - Audio only</option>
+                <option value="mp4">MP4 - Video</option>
+            </select>
+
+            <button type="submit" id="youtube-button">
+                Download
+            </button>
+
+        </form>
+
+        <div id="youtube-loading" hidden role="status">
+            <p>Processing your download. Please wait...</p>
+        </div>
+
+        <div id="youtube-error" hidden role="alert">
+            <p id="youtube-error-text"></p>
+        </div>
+
+        <div id="youtube-success" hidden>
+            <p id="youtube-success-text"></p>
+        </div>
+
+        <p class="converter-note">
+            Only download content you own or are authorised to download.
+        </p>
+
+    </main>
+
+</body>
+</html>
